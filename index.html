@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <body>
+
+    <div class="page-container">
+
+        <!-- =========================
+             GAME SECTION
+        ========================= -->
+
+        <div class="game-container">
+
+            <h1>Tic Tac Toe</h1>
+
+            <p id="status">
+                Player X's Turn
+            </p>
+
+
+            <!-- TIMER -->
+
+            <div class="timer-container">
+
+                <div class="timer-label">
+                    Time Left
+                </div>
+
+                <div id="timer">
+                    60
+                </div>
+
+                <div class="timer-bar">
+                    <div id="timer-progress"></div>
+                </div>
+
+            </div>
+
+
+            <!-- BOARD -->
+
+            <div class="board">
+
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+
+                <button class="cell"></button>
+                <button class="cell"></button>
+                <button class="cell"></button>
+
+            </div>
+
+
+            <!-- RESTART -->
+
+            <button id="restart">
+                🔄 Restart Game
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             LEADERBOARD
+        ========================= -->
+
+        <div class="leaderboard">
+
+            <h2>
+                🏆 Leaderboard
+            </h2>
+
+
+            <div class="score-container">
+
+                <div class="score-card">
+
+                    <span>
+                        Player X
+                    </span>
+
+                    <strong id="x-score">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <span>
+                        Player O
+                    </span>
+
+                    <strong id="o-score">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <span>
+                        Draws
+                    </span>
+
+                    <strong id="draw-score">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <p id="total-games">
+                Total Games: 0
+            </p>
+
+
+            <button id="reset-leaderboard">
+                🗑️ Reset Scores
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         WINNER SCREEN
+    ========================= -->
+
+    <div id="winner-screen">
+
+        <div class="winner-box">
+
+            <div class="trophy">
+                🏆
+            </div>
+
+            <h2 id="winner-text">
+                Player X Wins!
+            </h2>
+
+            <p>
+                Congratulations! 🎉
+            </p>
+
+            <button id="play-again">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONFETTI -->
+
+    <div id="confetti-container"></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="leaderboard.js"></script>
+    <script src="timer.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</body>
+
+</html>

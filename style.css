@@ -1,0 +1,1131 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #14142b,
+        #25254d,
+        #15152e
+    );
+
+    color: white;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   MAIN GAME CONTAINER
+======================================== */
+
+.game-container {
+    text-align: center;
+
+    animation: fadeIn 0.8s ease;
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+h1 {
+    font-size: 48px;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.3),
+        0 0 25px rgba(91, 108, 255, 0.3);
+}
+
+
+/* ========================================
+   PLAYER STATUS
+======================================== */
+
+#status {
+    font-size: 20px;
+
+    color: #d5d5ff;
+
+    margin-bottom: 15px;
+
+    transition: 0.3s ease;
+}
+
+
+/* ========================================
+   TIMER CONTAINER
+======================================== */
+
+.timer-container {
+    width: 280px;
+
+    margin: 0 auto 25px;
+
+    text-align: center;
+}
+
+
+/* Timer label */
+
+.timer-label {
+    font-size: 14px;
+
+    color: #bfc2ff;
+
+    margin-bottom: 5px;
+
+    letter-spacing: 1px;
+}
+
+
+/* Timer number */
+
+#timer {
+    font-size: 34px;
+
+    font-weight: bold;
+
+    color: white;
+
+    margin-bottom: 8px;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* ========================================
+   TIMER PROGRESS BAR
+======================================== */
+
+.timer-bar {
+    width: 100%;
+
+    height: 7px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* Progress */
+
+#timer-progress {
+    width: 100%;
+
+    height: 100%;
+
+    background: #5b6cff;
+
+    border-radius: 20px;
+
+    transition:
+        width 1s linear,
+        background 0.3s ease;
+}
+
+
+/* ========================================
+   TIMER WARNING
+   10 - 6 SECONDS
+======================================== */
+
+.timer-warning {
+    color: #ffd166 !important;
+
+    animation:
+        timerPulse 0.5s infinite alternate;
+}
+
+
+/* ========================================
+   TIMER DANGER
+   5 - 0 SECONDS
+======================================== */
+
+.timer-danger {
+    color: #ff4d6d !important;
+
+    animation:
+        timerPulse 0.3s infinite alternate;
+}
+
+
+/* Timer pulse animation */
+
+@keyframes timerPulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+}
+
+
+/* ========================================
+   TIC TAC TOE BOARD
+======================================== */
+
+.board {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 100px);
+
+    grid-template-rows:
+        repeat(3, 100px);
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ========================================
+   GAME CELLS
+======================================== */
+
+.cell {
+    width: 100px;
+
+    height: 100px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    font-size: 48px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Hover */
+
+.cell:hover {
+
+    transform: scale(1.05);
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+    box-shadow:
+        0 0 20px
+        rgba(120, 120, 255, 0.4);
+}
+
+
+/* ========================================
+   CELL CLICK ANIMATION
+======================================== */
+
+.cell.clicked {
+
+    animation:
+        pop 0.3s ease;
+}
+
+
+@keyframes pop {
+
+    0% {
+
+        transform: scale(0.5);
+
+        opacity: 0;
+    }
+
+    70% {
+
+        transform: scale(1.15);
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   WINNING CELLS
+======================================== */
+
+.cell.winner {
+
+    background:
+        rgba(0, 255, 170, 0.25);
+
+    color: #00ffae;
+
+    animation:
+        winnerGlow 0.8s infinite alternate,
+        winnerBounce 0.6s ease;
+}
+
+
+/* Winning glow */
+
+@keyframes winnerGlow {
+
+    from {
+
+        box-shadow:
+            0 0 10px #00ffae;
+    }
+
+    to {
+
+        box-shadow:
+            0 0 40px #00ffae,
+            0 0 70px
+            rgba(0, 255, 174, 0.5);
+    }
+}
+
+
+/* Winning bounce */
+
+@keyframes winnerBounce {
+
+    0% {
+
+        transform: scale(1);
+    }
+
+    50% {
+
+        transform: scale(1.2);
+    }
+
+    100% {
+
+        transform: scale(1);
+    }
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+#restart,
+#play-again {
+
+    border: none;
+
+    padding: 13px 25px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b6cff,
+            #6878ff
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* Button hover */
+
+#restart:hover,
+#play-again:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    box-shadow:
+        0 10px 25px
+        rgba(91, 108, 255, 0.4);
+
+    background:
+        linear-gradient(
+            135deg,
+            #6878ff,
+            #7483ff
+        );
+}
+
+
+/* Button click */
+
+#restart:active,
+#play-again:active {
+
+    transform: scale(0.96);
+}
+
+
+/* ========================================
+   WINNER OVERLAY
+======================================== */
+
+#winner-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(5, 5, 20, 0.75);
+
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+
+    z-index: 10;
+}
+
+
+/* Show winner */
+
+#winner-screen.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* ========================================
+   WINNER BOX
+======================================== */
+
+.winner-box {
+
+    padding: 45px;
+
+    min-width: 320px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 0 50px
+        rgba(91, 108, 255, 0.4);
+
+    animation:
+        winnerAppear 0.6s ease;
+}
+
+
+/* ========================================
+   TROPHY
+======================================== */
+
+.trophy {
+
+    font-size: 70px;
+
+    margin-bottom: 10px;
+
+    animation:
+        trophyAnimation
+        1s infinite alternate;
+}
+
+
+/* Winner title */
+
+#winner-text {
+
+    font-size: 32px;
+
+    margin-bottom: 10px;
+}
+
+
+/* Winner description */
+
+.winner-box p {
+
+    color: #cfcfff;
+
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   WINNER BOX ANIMATION
+======================================== */
+
+@keyframes winnerAppear {
+
+    0% {
+
+        transform:
+            scale(0.5)
+            rotate(-10deg);
+
+        opacity: 0;
+    }
+
+    70% {
+
+        transform:
+            scale(1.1)
+            rotate(3deg);
+    }
+
+    100% {
+
+        transform:
+            scale(1)
+            rotate(0);
+
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   TROPHY ANIMATION
+======================================== */
+
+@keyframes trophyAnimation {
+
+    from {
+
+        transform:
+            translateY(0)
+            rotate(-5deg);
+    }
+
+    to {
+
+        transform:
+            translateY(-12px)
+            rotate(5deg);
+    }
+}
+
+
+/* ========================================
+   CONFETTI
+======================================== */
+
+#confetti-container {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+
+.confetti {
+
+    position: absolute;
+
+    width: 10px;
+
+    height: 10px;
+
+    top: -20px;
+
+    animation:
+        fall linear forwards;
+}
+
+
+/* Confetti falling */
+
+@keyframes fall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   PAGE FADE IN
+======================================== */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 500px) {
+
+    body {
+        overflow-y: auto;
+
+        padding: 20px;
+    }
+
+
+    h1 {
+
+        font-size: 38px;
+    }
+
+
+    #status {
+
+        font-size: 18px;
+    }
+
+
+    .timer-container {
+
+        width: 250px;
+    }
+
+
+    #timer {
+
+        font-size: 30px;
+    }
+
+
+    .board {
+
+        grid-template-columns:
+            repeat(3, 80px);
+
+        grid-template-rows:
+            repeat(3, 80px);
+
+        gap: 8px;
+    }
+
+
+    .cell {
+
+        width: 80px;
+
+        height: 80px;
+
+        font-size: 38px;
+
+        border-radius: 12px;
+    }
+
+
+    .winner-box {
+
+        min-width: 280px;
+
+        padding: 35px 20px;
+    }
+
+
+    .trophy {
+
+        font-size: 60px;
+    }
+
+
+    #winner-text {
+
+        font-size: 27px;
+    }
+}
+
+/* ========================================
+   LEADERBOARD
+======================================== */
+
+.leaderboard {
+
+    width: 340px;
+
+    margin: 25px auto;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.2);
+}
+
+
+/* Title */
+
+.leaderboard h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 15px;
+
+    color: #ffffff;
+}
+
+
+/* Score container */
+
+.score-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+
+/* Score cards */
+
+.score-card {
+
+    flex: 1;
+
+    padding: 12px 8px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+
+/* Player name */
+
+.score-card span {
+
+    font-size: 13px;
+
+    color: #bfc2ff;
+}
+
+
+/* Score */
+
+.score-card strong {
+
+    font-size: 25px;
+
+    color: white;
+}
+
+
+/* Total games */
+
+#total-games {
+
+    margin-top: 15px;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+
+    color: #aaaadd;
+}
+
+
+/* Reset button */
+
+#reset-leaderboard {
+
+    border: none;
+
+    padding: 8px 15px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(255, 77, 109, 0.15);
+
+    color: #ff7b91;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+#reset-leaderboard:hover {
+
+    background:
+        rgba(255, 77, 109, 0.25);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 500px) {
+
+    .leaderboard {
+
+        width: 280px;
+
+        padding: 15px;
+    }
+
+    .score-card strong {
+
+        font-size: 21px;
+    }
+}
+
+/* ========================================
+   SIDE BY SIDE LAYOUT
+======================================== */
+
+.page-container {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 80px;
+
+    padding: 40px;
+}
+
+
+/* ========================================
+   GAME SECTION
+======================================== */
+
+.game-container {
+
+    text-align: center;
+
+    width: 420px;
+
+    animation: fadeIn 0.8s ease;
+}
+
+
+/* ========================================
+   LEADERBOARD
+======================================== */
+
+.leaderboard {
+
+    width: 320px;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+
+    animation:
+        slideIn 0.8s ease;
+}
+
+
+/* Leaderboard title */
+
+.leaderboard h2 {
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   SCORE CARDS
+======================================== */
+
+.score-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.score-card {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.score-card:hover {
+
+    transform: translateX(5px);
+
+    background:
+        rgba(255, 255, 255, 0.12);
+}
+
+
+.score-card span {
+
+    font-size: 15px;
+
+    color: #c5c7e8;
+}
+
+
+.score-card strong {
+
+    font-size: 28px;
+
+    color: white;
+}
+
+
+/* Total games */
+
+#total-games {
+
+    margin-top: 25px;
+
+    margin-bottom: 18px;
+
+    color: #aaaadd;
+
+    font-size: 14px;
+}
+
+
+/* ========================================
+   RESET LEADERBOARD
+======================================== */
+
+#reset-leaderboard {
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(255, 77, 109, 0.15);
+
+    color: #ff7188;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+#reset-leaderboard:hover {
+
+    background:
+        rgba(255, 77, 109, 0.3);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+@keyframes slideIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(50px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+
+    .page-container {
+
+        flex-direction: column;
+
+        gap: 40px;
+
+        padding: 30px 15px;
+    }
+
+
+    .game-container {
+
+        width: 100%;
+    }
+
+
+    .leaderboard {
+
+        width: 320px;
+    }
+}

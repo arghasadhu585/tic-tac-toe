@@ -81,7 +81,7 @@ h1 {
 ======================================== */
 
 .timer-container {
-    width: 280px;
+    width: 320px;
 
     margin: 0 auto 25px;
 
@@ -208,7 +208,42 @@ h1 {
 
     gap: 10px;
 
-    margin-bottom: 30px;
+    margin: 0 auto 30px;
+    
+    width: fit-content;
+    position: relative;
+}
+
+/* ========================================
+   WINNING LINE SVG
+======================================== */
+.winning-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.winning-line line {
+    stroke: #00ffae;
+    stroke-width: 8;
+    stroke-linecap: round;
+    /* We'll use JS to set the path length dynamically */
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+}
+
+.winning-line.draw line {
+    animation: drawLine 0.6s ease forwards;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 
@@ -218,45 +253,41 @@ h1 {
 
 .cell {
     width: 100px;
-
     height: 100px;
-
     border: none;
-
     border-radius: 15px;
-
-    background:
-        rgba(255, 255, 255, 0.08);
-
+    background: rgba(255, 255, 255, 0.08);
     color: white;
-
     font-size: 48px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     backdrop-filter: blur(10px);
-
-    transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
+/* Hover Ghost Symbols */
+.board[data-turn="X"] .cell:not(.clicked):hover::before {
+    content: "X";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.board[data-turn="O"] .cell:not(.clicked):hover::before {
+    content: "O";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.2);
+}
 
 /* Hover */
 
 .cell:hover {
-
     transform: scale(1.05);
-
-    background:
-        rgba(255, 255, 255, 0.15);
-
-    box-shadow:
-        0 0 20px
-        rgba(120, 120, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(120, 120, 255, 0.4);
 }
 
 
@@ -681,7 +712,7 @@ h1 {
 
     .timer-container {
 
-        width: 250px;
+        width: 256px;
     }
 
 
@@ -1129,3 +1160,321 @@ h1 {
         width: 320px;
     }
 }
+
+/* ========================================
+   GAME MODE
+======================================== */
+
+.game-mode {
+
+    width: 350px;
+
+    margin: 0 auto 25px;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(12px);
+}
+
+
+.game-mode h2 {
+
+    font-size: 18px;
+
+    margin-bottom: 15px;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   MODE BUTTONS
+======================================== */
+
+.mode-buttons {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.mode-button {
+
+    flex: 1;
+
+    padding: 12px 8px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color: #c8c9e8;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        0.3s ease;
+}
+
+
+/* Hover */
+
+.mode-button:hover {
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* Active */
+
+.mode-button.active {
+
+    background:
+        #5b6cff;
+
+    color: white;
+
+    box-shadow:
+        0 5px 20px
+        rgba(91, 108, 255, 0.35);
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .game-mode {
+
+        width: 280px;
+    }
+
+    .mode-buttons {
+
+        flex-direction: column;
+    }
+
+    .setup-box {
+        min-width: 280px;
+        padding: 35px 20px;
+    }
+
+    .game-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* ========================================
+   PLAYER SETUP SCREEN
+======================================== */
+
+#player-setup-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(5, 5, 20, 0.75);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 30; /* Higher than confetti and winner screen */
+}
+
+#player-setup-screen.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========================================
+   SETUP BOX
+======================================== */
+
+.setup-box {
+    padding: 45px;
+    min-width: 320px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 50px rgba(91, 108, 255, 0.4);
+    animation: fadeIn 0.5s ease;
+}
+
+.setup-box h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.setup-box p {
+    color: #cfcfff;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   INPUT GROUPS
+======================================== */
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #e0e0ff;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #5b6cff;
+    box-shadow: 0 0 10px rgba(91, 108, 255, 0.5);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ========================================
+   START GAME BUTTON
+======================================== */
+
+#start-game {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5b6cff, #6878ff);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#start-game:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(91, 108, 255, 0.4);
+    background: linear-gradient(135deg, #6878ff, #7483ff);
+}
+
+#start-game:active {
+    transform: scale(0.96);
+}
+
+/* ========================================
+   GAME CONTROLS (RESTART & CHANGE PLAYERS)
+======================================== */
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+#change-players {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3d3d6b, #4a4a7a);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#change-players:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(91, 108, 255, 0.2);
+    background: linear-gradient(135deg, #4a4a7a, #56568c);
+}
+
+#change-players:active {
+    transform: scale(0.96);
+}
+
+/* ========================================
+   DIFFICULTY SCREEN
+======================================== */
+
+#difficulty-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(5, 5, 20, 0.75);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 30; /* Higher than confetti and winner screen */
+}
+
+#difficulty-screen.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.diff-btn {
+    width: 100%;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#btn-easy { background: linear-gradient(135deg, #4caf50, #66bb6a); }
+#btn-easy:hover { background: linear-gradient(135deg, #66bb6a, #81c784); transform: translateY(-2px); }
+
+#btn-medium { background: linear-gradient(135deg, #ff9800, #ffb74d); }
+#btn-medium:hover { background: linear-gradient(135deg, #ffb74d, #ffcc80); transform: translateY(-2px); }
+
+#btn-hard { background: linear-gradient(135deg, #f44336, #e57373); }
+#btn-hard:hover { background: linear-gradient(135deg, #e57373, #ef9a9a); transform: translateY(-2px); }
+   

@@ -168,7 +168,6 @@ function showTimeUpScreen() {
 
 
 // ========================================
-// START TIMER
+// TIMER INITIALIZED BUT NOT STARTED
 // ========================================
-
-startTimer();
+// Timer will be started by script.js via restartGame()

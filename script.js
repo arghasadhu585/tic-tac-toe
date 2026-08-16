@@ -18,6 +18,8 @@ let currentPlayer = "X";
 
 let gameRunning = true;
 
+let isAiThinking = false;
+
 let board = [
     "",
     "",
@@ -57,7 +59,8 @@ cells.forEach((cell, index) => {
 
         if (
             board[index] !== "" ||
-            !gameRunning
+            !gameRunning ||
+            isAiThinking
         ) {
             return;
         }
@@ -79,6 +82,15 @@ cells.forEach((cell, index) => {
 // CHECK WINNER
 // =================================
 
+function getCellCenter(index) {
+    const row = Math.floor(index / 3);
+    const col = index % 3;
+    return {
+        x: col * 110 + 50,
+        y: row * 110 + 50
+    };
+}
+
 function checkWinner() {
 
     for (let condition of winningConditions) {
@@ -98,10 +110,26 @@ function checkWinner() {
 
             gameRunning = false;
             if (currentPlayer === "X") {
-    recordXWin();
-} else {
-    recordOWin();
-}
+                recordXWin();
+            } else {
+                recordOWin();
+            }
+
+            // Draw winning line
+            const startNode = getCellCenter(a);
+            const endNode = getCellCenter(c);
+            
+            const line = document.getElementById("winning-line");
+            line.setAttribute("x1", startNode.x);
+            line.setAttribute("y1", startNode.y);
+            line.setAttribute("x2", endNode.x);
+            line.setAttribute("y2", endNode.y);
+            
+            const length = Math.sqrt(Math.pow(endNode.x - startNode.x, 2) + Math.pow(endNode.y - startNode.y, 2));
+            line.style.strokeDasharray = length;
+            line.style.strokeDashoffset = length;
+            
+            document.getElementById("winning-line-svg").classList.add("draw");
 
 
             // Highlight winning cells
@@ -113,8 +141,8 @@ function checkWinner() {
 
 
             // Update status
-            status.textContent =
-                `Player ${currentPlayer} Wins!`;
+            const winnerName = currentPlayer === "X" ? playerX : playerO;
+            status.textContent = `${winnerName} Wins!`;
 
 
             // Show winner popup after small delay
@@ -157,9 +185,26 @@ function checkWinner() {
             ? "O"
             : "X";
 
+    const currentName = currentPlayer === "X" ? playerX : playerO;
+    status.textContent = `${currentName}'s Turn`;
+    
+    // Update board turn data attribute for ghost hover
+    document.getElementById("board").dataset.turn = currentPlayer;
 
-    status.textContent =
-        `Player ${currentPlayer}'s Turn`;
+    // Trigger AI Move if necessary
+    if (gameRunning && gameMode === "ai" && currentPlayer === "O") {
+        isAiThinking = true;
+        setTimeout(() => {
+            isAiThinking = false;
+            let aiMoveIndex = getBestMove(board, aiDifficulty);
+            if (aiMoveIndex !== null && gameRunning && board[aiMoveIndex] === "") {
+                board[aiMoveIndex] = currentPlayer;
+                cells[aiMoveIndex].textContent = currentPlayer;
+                cells[aiMoveIndex].classList.add("clicked");
+                checkWinner();
+            }
+        }, 600); // Small delay to feel natural
+    }
 }
 
 
@@ -169,8 +214,8 @@ function checkWinner() {
 
 function showWinner() {
 
-    winnerText.textContent =
-        `Player ${currentPlayer} Wins!`;
+    const winnerName = currentPlayer === "X" ? playerX : playerO;
+    winnerText.textContent = `${winnerName} Wins! 🏆`;
 
     winnerScreen.classList.add("show");
 
@@ -311,9 +356,18 @@ function restartGame() {
     winnerScreen.classList.remove("show");
 
     confettiContainer.innerHTML = "";
+    
+    // Clear winning SVG line
+    const svgLine = document.getElementById("winning-line-svg");
+    if (svgLine) svgLine.classList.remove("draw");
+    
+    // Reset board turn data attribute
+    const boardEl = document.getElementById("board");
+    if (boardEl) boardEl.dataset.turn = "X";
 
+    const startName = gameMode === "ai" ? "Your" : `${playerX}'s`;
     status.textContent =
-        "Player X's Turn";
+        `${startName} Turn`;
 
 
     // Start a fresh 60-second game

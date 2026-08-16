@@ -61,6 +61,12 @@ function updateLeaderboard() {
 
     totalGames.textContent =
         `Total Games: ${scores.totalGames}`;
+        
+    // Update labels
+    const labelX = document.getElementById("label-x");
+    const labelO = document.getElementById("label-o");
+    if (labelX && typeof playerX !== 'undefined') labelX.textContent = playerX;
+    if (labelO && typeof playerO !== 'undefined') labelO.textContent = playerO;
 }
 
 

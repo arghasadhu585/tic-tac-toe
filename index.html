@@ -10,7 +10,7 @@
 
     <title>Tic Tac Toe</title>
 
-    <!-- CSS -->
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -19,86 +19,176 @@
 <body>
 
 
-    <body>
+    <!-- ========================================
+         PAGE CONTAINER
+    ========================================= -->
 
     <div class="page-container">
 
-        <!-- =========================
+
+        <!-- ========================================
              GAME SECTION
-        ========================= -->
+        ========================================= -->
 
         <div class="game-container">
 
-            <h1>Tic Tac Toe</h1>
+
+            <!-- TITLE -->
+
+            <h1>
+                Tic Tac Toe
+            </h1>
+
+
+            <!-- PLAYER STATUS -->
 
             <p id="status">
                 Player X's Turn
             </p>
 
 
-            <!-- TIMER -->
+            <!-- ========================================
+                 GAME MODE
+            ========================================= -->
+
+            <div class="game-mode">
+
+                <h2>
+                    🎮 Choose Mode
+                </h2>
+
+
+                <div class="mode-buttons">
+
+
+                    <!-- PLAYER VS PLAYER -->
+
+                    <button
+                        id="pvp-mode"
+                        class="mode-button active">
+
+                        👥 Player vs Player
+
+                    </button>
+
+
+                    <!-- PLAYER VS COMPUTER -->
+
+                    <button
+                        id="ai-mode"
+                        class="mode-button">
+
+                        🤖 Player vs Computer
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 TIMER
+            ========================================= -->
 
             <div class="timer-container">
+
 
                 <div class="timer-label">
                     Time Left
                 </div>
 
+
                 <div id="timer">
                     60
                 </div>
 
+
                 <div class="timer-bar">
+
                     <div id="timer-progress"></div>
+
                 </div>
 
             </div>
 
 
-            <!-- BOARD -->
+            <!-- ========================================
+                 TIC TAC TOE BOARD
+            ========================================= -->
 
-            <div class="board">
+            <div class="board" id="board" data-turn="X">
+
+                <!-- SVG for Winning Line -->
+                <svg id="winning-line-svg" class="winning-line" viewBox="0 0 320 320" preserveAspectRatio="none">
+                    <line id="winning-line" x1="0" y1="0" x2="0" y2="0" />
+                </svg>
+
 
                 <button class="cell"></button>
-                <button class="cell"></button>
+
                 <button class="cell"></button>
 
                 <button class="cell"></button>
-                <button class="cell"></button>
+
+
                 <button class="cell"></button>
 
                 <button class="cell"></button>
+
                 <button class="cell"></button>
+
+
                 <button class="cell"></button>
+
+                <button class="cell"></button>
+
+                <button class="cell"></button>
+
 
             </div>
 
 
-            <!-- RESTART -->
+            <!-- ========================================
+                 RESTART BUTTON
+            ========================================= -->
 
-            <button id="restart">
-                🔄 Restart Game
-            </button>
+            <div class="game-controls">
+                <button id="restart">
+                    🔄 Restart Game
+                </button>
+                <button id="change-players">
+                    👤 Change Players
+                </button>
+            </div>
+
 
         </div>
 
 
-        <!-- =========================
-             LEADERBOARD
-        ========================= -->
+        <!-- ========================================
+             LEADERBOARD SECTION
+        ========================================= -->
 
         <div class="leaderboard">
+
 
             <h2>
                 🏆 Leaderboard
             </h2>
 
 
+            <!-- SCORE CARDS -->
+
             <div class="score-container">
+
+
+                <!-- PLAYER X -->
 
                 <div class="score-card">
 
-                    <span>
+                    <span id="label-x">
                         Player X
                     </span>
 
@@ -109,9 +199,11 @@
                 </div>
 
 
+                <!-- PLAYER O -->
+
                 <div class="score-card">
 
-                    <span>
+                    <span id="label-o">
                         Player O
                     </span>
 
@@ -121,6 +213,8 @@
 
                 </div>
 
+
+                <!-- DRAWS -->
 
                 <div class="score-card">
 
@@ -134,64 +228,154 @@
 
                 </div>
 
+
             </div>
 
 
+            <!-- TOTAL GAMES -->
+
             <p id="total-games">
+
                 Total Games: 0
+
             </p>
 
 
+            <!-- RESET SCORES -->
+
             <button id="reset-leaderboard">
+
                 🗑️ Reset Scores
+
             </button>
 
+
         </div>
+
 
     </div>
 
 
-    <!-- =========================
+    <!-- ========================================
+         PLAYER SETUP SCREEN
+    ========================================= -->
+
+    <div id="player-setup-screen">
+        <div class="setup-box">
+            <h2>🎮 Tic Tac Toe</h2>
+            <p>Set up your players</p>
+            
+            <div class="input-group">
+                <label for="player-x-name">❌ Player X</label>
+                <input type="text" id="player-x-name" placeholder="Enter Player X name" maxlength="15">
+            </div>
+            
+            <div class="input-group">
+                <label for="player-o-name">⭕ Player O</label>
+                <input type="text" id="player-o-name" placeholder="Enter Player O name" maxlength="15">
+            </div>
+
+            <button id="start-game">🚀 Start Game</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         DIFFICULTY SCREEN
+    ========================================= -->
+
+    <div id="difficulty-screen">
+        <div class="setup-box">
+            <h2>🤖 Select Difficulty</h2>
+            <p>How hard should the computer play?</p>
+            
+            <button id="btn-easy" class="diff-btn">🟢 Easy (Random)</button>
+            <button id="btn-medium" class="diff-btn">🟠 Medium (Blocks & Wins)</button>
+            <button id="btn-hard" class="diff-btn">🔴 Hard (Unbeatable)</button>
+        </div>
+    </div>
+
+
+    <!-- ========================================
          WINNER SCREEN
-    ========================= -->
+    ========================================= -->
 
     <div id="winner-screen">
 
+
         <div class="winner-box">
+
+
+            <!-- TROPHY -->
 
             <div class="trophy">
                 🏆
             </div>
 
+
+            <!-- WINNER TEXT -->
+
             <h2 id="winner-text">
+
                 Player X Wins!
+
             </h2>
 
+
+            <!-- WINNER MESSAGE -->
+
             <p>
+
                 Congratulations! 🎉
+
             </p>
 
+
+            <!-- PLAY AGAIN -->
+
             <button id="play-again">
+
                 Play Again
+
             </button>
 
+
         </div>
+
 
     </div>
 
 
-    <!-- CONFETTI -->
+    <!-- ========================================
+         CONFETTI CONTAINER
+    ========================================= -->
 
     <div id="confetti-container"></div>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- ========================================
+         JAVASCRIPT FILES
+    ========================================= -->
 
+    <!-- Player Setup -->
+    <script src="players.js"></script>
+
+    <!-- Leaderboard -->
     <script src="leaderboard.js"></script>
+
+
+    <!-- Timer -->
     <script src="timer.js"></script>
+
+
+    <!-- Game Mode -->
+    <script src="gameMode.js"></script>
+
+    <!-- AI Logic -->
+    <script src="ai.js"></script>
+
+    <!-- Main Game Logic -->
     <script src="script.js"></script>
 
-</body>
 
 </body>
 
